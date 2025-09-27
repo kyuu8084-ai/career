@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study With Me - Tự Giác Bao Nhiều, Tự Do Bấy Nhiều</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .tagline {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+
+            font-weight: 300;
+            margin-bottom: 2rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-button:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Career Guidance Section */
+        .career-guidance {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .career-guidance .section-title {
+            color: white;
+
+            -webkit-text-fill-color: white;
+        }
+
+        .career-intro {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .career-quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .quiz-screen {
+            display: none;
+            padding: 3rem;
+            color: #333;
+            min-height: 500px;
+        }
+
+        .quiz-screen.active {
+            display: block;
+        }
+
+        /* Quiz Start Screen */
+        .quiz-welcome {
+            text-align: center;
+        }
+
+        .quiz-welcome h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .quiz-welcome p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .quiz-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 2rem;
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .stat-item span {
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .start-quiz-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 50px;
+
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .start-quiz-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Quiz Progress */
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding: 0 1rem;
+        }
+
+        .progress-bar {
+
+            flex: 1;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-right: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+            width: 12.5%;
+        }
+
+        .progress-text {
+            color: #667eea;
+            font-weight: 600;
+            white-space: nowrap;
+
+        }
+
+        /* Question Container */
+        .question-container {
+            margin-bottom: 3rem;
+        }
+
+        #question-text {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .answers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .answer-option {
+            background: #f8f9ff;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .answer-option:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.15);
+        }
+
+        .answer-option.selected {
+            border-color: #667eea;
+            background: linear-
+
+gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            transform: translateY(-2px);
+        }
+
+        .answer-option .option-emoji {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .answer-option .option-text {
+            font-weight: 500;
+            color: #333;
+        }
+
+        /* Quiz Navigation */
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-btn {
+            padding: 12px 30px;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            background: transparent;
+            color: #667eea;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .next-btn {
+            background: #667eea;
+            color: white;
+        }
+
+        .next-btn:hover {
+            background: #5a6fd8;
+        }
+
+        /* Results Screen */
+        .results-container {
+            text-align: center;
+        }
+
+        .results-container h3 {
+            font-size: 2.2rem;
+            color: #333;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .career-result {
+
+            background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            border: 2px solid #e0e0ff;
+        }
+
+        .career-title {
+            font-size: 2rem;
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .career-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .career-description {
+
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .career-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+
+            font-weight: 500;
+        }
+
+        .career-match {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .restart-btn, .share-btn {
+            padding: 12px 30px;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            font-weight: 600;
+
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .restart-btn {
+            background: transparent;
+            color: #667eea;
+        }
+
+        .restart-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .share-btn {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+
+        .share-btn:hover {
+
+            background: #218838;
+            border-color: #218838;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .quiz-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+
+            .answers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-navigation {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .result-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🌸 Study With 
+
+Me</div>
+            <ul class="nav-links">
+                <li><a href="#home">Trang chủ</a></li>
+                <li><a href="#career">Định hướng</a></li>
+                <li><a href="#about">Về chúng tôi</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Study With Me</h1>
+            <p class="tagline">"Tự Giác Bao Nhiều - Tự Do Bấy Nhiều"</p>
+            <p class="hero-description">
+                Khám phá những phương pháp học tập hiệu quả, tìm cảm hứng từ những câu chuyện thành công, 
+
+                và xây dựng thói quen học tập tự giác để đạt được ước mơ của bạn.
+            </p>
+            <a href="#career" class="cta-button">Khám phá ngay</a>
+        </div>
+    </section>
+
+    <!-- Career Guidance Section -->
+    <section class="career-guidance" id="career">
+        <div class="container">
+            <h2 class="section-title">Định Hướng Nghề Nghiệp</h2>
+            <div class="career-intro">
+                <p>Khám phá nghề nghiệp phù hợp với bạn thông qua bài trắc nghiệm thông minh. Chỉ cần 5 phút để tìm ra con đường sự nghiệp lý tưởng!</p>
+            </div>
+            
+            <div class="career-quiz-container">
+
+                <!-- Quiz Start Screen -->
+                <div class="quiz-screen active" id="start-screen">
+                    <div class="quiz-welcome">
+                        <h3>Tìm Kiếm Nghề Nghiệp Lý Tưởng</h3>
+                        <p>Hãy trả lời một số câu hỏi để chúng tôi đưa ra gợi ý nghề nghiệp phù hợp nhất với bạn.</p>
+                        <div class="quiz-stats">
+                            <div class="stat-item">
+                                <strong>15</strong>
+                                <span>câu hỏi</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>8</strong>
+                                <span>phút</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>95%</strong>
+                                <span>chính xác</span>
+                            </div>
+                        </div>
+
+                        <button class="start-quiz-btn" onclick="startCareerQuiz()">Bắt đầu</button>
+                    </div>
+                </div>
+
+                <!-- Question Screens -->
+                <div class="quiz-screen" id="question-screen">
+                    <div class="quiz-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <span class="progress-text">Câu <span id="current-question">1</span> / 15</span>
+                    </div>
+
+                    <div class="question-container">
+                        <h3 id="question-text">Bạn 
+
+thích môn học nào nhất?</h3>
+                        <div class="answers-grid" id="answers-container">
+                            <!-- Answers will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="quiz-navigation">
+                        <button class="nav-btn prev-btn" onclick="previousQuestion()" id="prev-btn" style="display: none;">Quay lại</button>
+                        <button class="nav-btn next-btn" onclick="nextQuestion()" id="next-btn" style="display: none;">Tiếp tục</button>
+                    </div>
+                </div>
+
+                <!-- Results Screen -->
+                <div class="quiz-screen" 
+
+id="results-screen">
+                    <div class="results-container">
+                        <h3>Nghề Nghiệp Phù Hợp Với Bạn</h3>
+                        <div class="career-result" id="career-result">
+                            <!-- Results will be populated by JavaScript -->
+                        </div>
+                        <div class="result-actions">
+                            <button class="restart-btn" onclick="restartQuiz()">Làm lại</button>
+                            <button class="share-btn" onclick="shareResult()">Chia sẻ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Study With Me. Tự giác bao nhiều - Tự do bấy nhiều.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Career Quiz Data
+        const careerQuestions = [
+            {
+                question: "Bạn thích môn học nào nhất?",
+                answers: [
+                    { text: "Toán học", emoji: "🔢", value: "math" },
+                    { text: "Vật lý", emoji: "⚛️", value: "physics" },
+                    { text: "Hóa học", emoji: "🧪", value: "chemistry" },
+                    { text: "Sinh học", emoji: "🧬", 
+
+value: "biology" },
+                    { text: "Văn học", emoji: "📚", value: "literature" },
+                    { text: "Tiếng Anh", emoji: "🗣️", value: "english" }
+                ]
+            },
+            {
+                question: "Bạn có giỏi các kỹ năng mềm nào sau đây?",
+                answers: [
+                    { text: "Giao tiếp thuyết phục", emoji: "💬", value: "communication" },
+                    { text: "Lãnh đạo nhóm", emoji: "👥", value: "leadership" },
+                    { text: "Sáng tạo nghệ thuật", emoji: "🎨", value: "creativity" },
+                    { text: "Phân tích dữ liệu", emoji: "📊", value: "analysis" },
+                    { text: "Giải quyết vấn đề", emoji: "🔧", value: "problem_solving" },
+                    { text: "Tổ chức công việc", 
+
+emoji: "📋", value: "organization" }
+                ]
+            },
+            {
+                question: "Khả năng tư duy nào bạn tự tin nhất?",
+                answers: [
+                    { text: "Tư duy logic", emoji: "🧠", value: "logical" },
+                    { text: "Tư duy sáng tạo", emoji: "💡", value: "creative" },
+                    { text: "Tư duy phản biện", emoji: "🤔", value: "critical" },
+                    { text: "Tư duy hệ thống", emoji: "⚙️", value: "systematic" },
+                    { text: "Tư duy trực quan", emoji: "👁️", value: "intuitive" },
+                    { text: "Tư duy phân tích", emoji: "🔍", value: "analytical" }
+                ]
+            },
+            {
+                question: "Bạn thích làm việc 
+
+trong môi trường nào?",
+                answers: [
+                    { text: "Văn phòng hiện đại", emoji: "🏢", value: "office" },
+                    { text: "Phòng thí nghiệm", emoji: "🔬", value: "lab" },
+                    { text: "Ngoài trời tự nhiên", emoji: "🌳", value: "outdoor" },
+                    { text: "Tại nhà làm việc", emoji: "🏠", value: "home" },
+                    { text: "Bệnh viện/Phòng khám", emoji: "🏥", value: "hospital" },
+                    { text: "Trường học/Đại học", emoji: "🎓", value: "school" }
+                ]
+            },
+            {
+                question: "Hoạt động nào bạn thích nhất trong thời gian rảnh?",
+                answers: [
+                    { text: "Đọc sách, nghiên cứu", emoji: "📖", value: "research" },
+
+                    { text: "Vẽ, thiết kế", emoji: "🎨", value: "design" },
+                    { text: "Lập trình, công nghệ", emoji: "💻", value: "tech" },
+                    { text: "Thể thao, vận động", emoji: "⚽", value: "sports" },
+                    { text: "Giao lưu, kết nối", emoji: "🤝", value: "social" },
+                    { text: "Chăm sóc, giúp đỡ", emoji: "❤️", value: "care" }
+                ]
+            },
+            {
+                question: "Mức lương mong muốn của bạn?",
+                answers: [
+                    { text: "10-20 triệu/tháng", emoji: "💰", value: "low" },
+                    { text: "20-50 triệu/tháng", emoji: "💵", value: "medium" },
+                    { text: "50-100 triệu/tháng", emoji: "💎", value: "high" },
+
+                    { text: "Trên 100 triệu/tháng", emoji: "👑", value: "very_high" },
+                    { text: "Không quan trọng", emoji: "🤷", value: "flexible" },
+                    { text: "Chưa nghĩ đến", emoji: "💭", value: "undecided" }
+                ]
+            },
+            {
+                question: "Bạn thích làm việc với ai nhất?",
+                answers: [
+                    { text: "Trẻ em, học sinh", emoji: "👶", value: "children" },
+                    { text: "Người bệnh, cần giúp đỡ", emoji: "🏥", value: "patients" },
+                    { text: "Đồng nghiệp chuyên môn", emoji: "👨‍💼", value: "professionals" },
+                    { text: "Khách hàng, công chúng", emoji: "👥", value: "customers" },
+                    { text: "Máy móc, công nghệ", emoji: "🤖", value: "technology" },
+
+                    { text: "Làm việc một mình", emoji: "🧘", value: "alone" }
+                ]
+            },
+            {
+                question: "Điều gì thúc đẩy bạn nhất trong công việc?",
+                answers: [
+                    { text: "Giúp đỡ người khác", emoji: "🤲", value: "helping" },
+                    { text: "Sáng tạo, đổi mới", emoji: "🚀", value: "innovation" },
+                    { text: "Thành công tài chính", emoji: "💰", value: "money" },
+                    { text: "Danh tiếng, uy tín", emoji: "🏆", value: "recognition" },
+                    { text: "Học hỏi kiến thức mới", emoji: "🎓", value: "learning" },
+                    { text: "Ổn định, bảo đảm", emoji: "🛡️", value: "security" }
+                ]
+            },
+
+            {
+                question: "Bạn thường xử lý áp lực công việc như thế nào?",
+                answers: [
+                    { text: "Lập kế hoạch chi tiết", emoji: "📋", value: "planning" },
+                    { text: "Tìm giải pháp sáng tạo", emoji: "💡", value: "creative_solution" },
+                    { text: "Hợp tác với đồng nghiệp", emoji: "🤝", value: "teamwork" },
+                    { text: "Phân tích dữ liệu kỹ lưỡng", emoji: "📊", value: "analysis" },
+                    { text: "Giữ bình tĩnh và tập trung", emoji: "🧘", value: "calm" },
+                    { text: "Học hỏi từ kinh nghiệm", emoji: "📚", value: "experience" }
+                ]
+            },
+            {
+                question: "Loại dự án nào bạn muốn tham gia nhất?",
+                answers: [
+
+                    { text: "Nghiên cứu khoa học", emoji: "🔬", value: "research_project" },
+                    { text: "Phát triển sản phẩm mới", emoji: "🆕", value: "product_dev" },
+                    { text: "Chiến dịch marketing", emoji: "📢", value: "marketing" },
+                    { text: "Dự án xã hội, từ thiện", emoji: "❤️", value: "social_project" },
+                    { text: "Xây dựng hệ thống", emoji: "🏗️", value: "system_build" },
+                    { text: "Đào tạo, giáo dục", emoji: "🎓", value: "education_project" }
+                ]
+            },
+            {
+                question: "Bạn học tốt nhất qua phương pháp nào?",
+                answers: [
+                    { text: "Đọc sách, tài liệu", emoji: "📖", value: "reading" },
+                    { text: "Thực hành trực tiếp", emoji: "🛠️", value: "hands_on" },
+
+                    { text: "Thảo luận nhóm", emoji: "💬", value: "discussion" },
+                    { text: "Xem video, hình ảnh", emoji: "🎥", value: "visual" },
+                    { text: "Nghiên cứu độc lập", emoji: "🔍", value: "independent" },
+                    { text: "Hướng dẫn từ mentor", emoji: "👨‍🏫", value: "mentorship" }
+                ]
+            },
+            {
+                question: "Khi gặp vấn đề khó, bạn thường làm gì trước tiên?",
+                answers: [
+                    { text: "Tìm hiểu nguyên nhân gốc rễ", emoji: "🕵️", value: "root_cause" },
+                    { text: "Brainstorm ý tưởng mới", emoji: "💭", value: "brainstorm" },
+                    { text: "Hỏi ý kiến chuyên gia", emoji: "👥", value: "expert_advice" },
+                    { text: "Thử nghiệm từng bước", emoji: "🧪", value: "experiment" },
+
+                    { text: "Nghiên cứu giải pháp có sẵn", emoji: "📚", value: "research_solution" },
+                    { text: "Chia nhỏ thành vấn đề đơn giản", emoji: "🧩", value: "break_down" }
+                ]
+            },
+            {
+                question: "Bạn cảm thấy năng suất nhất vào thời gian nào?",
+                answers: [
+                    { text: "Sáng sớm (6-9h)", emoji: "🌅", value: "early_morning" },
+                    { text: "Buổi sáng (9-12h)", emoji: "☀️", value: "morning" },
+                    { text: "Buổi chiều (13-17h)", emoji: "🌤️", value: "afternoon" },
+                    { text: "Buổi tối (18-22h)", emoji: "🌆", value: "evening" },
+                    { text: "Đêm khuya (22h+)", emoji: "🌙", value: "night" },
+
+                    { text: "Linh hoạt theo công việc", emoji: "🔄", value: "flexible" }
+                ]
+            },
+            {
+                question: "Điều gì khiến bạn cảm thấy thành công nhất?",
+                answers: [
+                    { text: "Hoàn thành mục tiêu cá nhân", emoji: "🎯", value: "personal_goals" },
+                    { text: "Được công nhận chuyên môn", emoji: "🏅", value: "professional_recognition" },
+                    { text: "Tạo ra tác động tích cực", emoji: "🌟", value: "positive_impact" },
+                    { text: "Phát triển kỹ năng mới", emoji: "📈", value: "skill_growth" },
+                    { text: "Thu nhập ổn định cao", emoji: "💎", value: "financial_success" },
+                    { text: "Cân bằng cuộc sống - công việc", emoji: "⚖️", value: 
+
+"work_life_balance" }
+                ]
+            }
+        ];
+
+        const careerDatabase = {
+            "Kỹ sư Phần mềm": {
+                emoji: "💻",
+                description: "Thiết kế và phát triển các ứng dụng phần mềm, website và hệ thống công nghệ thông tin.",
+                skills: ["Lập trình", "Tư duy logic", "Giải quyết vấn đề", "Công nghệ"],
+                salary: "25-80 triệu/tháng",
+                requirements: ["math", "tech", "logical", "problem_solving", "technology"]
+            },
+            "Bác sĩ": {
+                emoji: "👨‍⚕️",
+                description: "Chẩn đoán, điều trị bệnh và chăm sóc sức khỏe cho bệnh nhân.",
+
+                skills: ["Y học", "Giao tiếp", "Chăm sóc", "Phân tích"],
+                salary: "30-100 triệu/tháng",
+                requirements: ["biology", "care", "patients", "helping", "hospital"]
+            },
+            "Giáo viên": {
+                emoji: "👩‍🏫",
+                description: "Giảng dạy và truyền đạt kiến thức cho học sinh, sinh viên.",
+                skills: ["Giảng dạy", "Giao tiếp", "Kiên nhẫn", "Sáng tạo"],
+                salary: "15-35 triệu/tháng",
+                requirements: ["literature", "communication", "children", "school", "helping"]
+            },
+            "Kỹ sư Cơ khí": {
+                emoji: "⚙️",
+                description: "Thiết kế, chế tạo và bảo trì các máy móc, thiết bị cơ khí.",
+                skills: ["Cơ khí", "Thiết kế", "Tư duy kỹ thuật", "Vật lý"],
+
+                salary: "20-60 triệu/tháng",
+                requirements: ["physics", "systematic", "technology", "problem_solving"]
+            },
+            "Nhà thiết kế": {
+                emoji: "🎨",
+                description: "Sáng tạo và thiết kế các sản phẩm nghệ thuật, đồ họa, thời trang.",
+                skills: ["Sáng tạo", "Nghệ thuật", "Thẩm mỹ", "Công nghệ"],
+                salary: "15-50 triệu/tháng",
+                requirements: ["creativity", "creative", "design", "innovation"]
+            },
+            "Kế toán": {
+                emoji: "💼",
+                description: "Quản lý tài chính, lập báo cáo và kiểm toán cho doanh nghiệp.",
+                skills: ["Toán học", "Tỉ mỉ", "Tổ 
+
+chức", "Phân tích"],
+                salary: "12-40 triệu/tháng",
+                requirements: ["math", "organization", "analysis", "office"]
+            },
+            "Nhà báo": {
+                emoji: "📰",
+                description: "Thu thập tin tức, viết bài và truyền thông thông tin đến công chúng.",
+                skills: ["Viết lách", "Giao tiếp", "Tư duy phản biện", "Sáng tạo"],
+                salary: "15-45 triệu/tháng",
+                requirements: ["literature", "communication", "critical", "social"]
+            },
+            "Nhà khoa học": {
+                emoji: "🔬",
+                description: "Nghiên cứu và khám phá các hiện tượng tự nhiên, phát triển khoa học.",
+                skills: ["Nghiên cứu", "Phân tích", 
+
+"Tư duy logic", "Kiên nhẫn"],
+                salary: "20-80 triệu/tháng",
+                requirements: ["physics", "chemistry", "biology", "research", "lab", "analytical"]
+            },
+            "Doanh nhân": {
+                emoji: "🚀",
+                description: "Khởi nghiệp và điều hành doanh nghiệp, tạo ra giá trị kinh tế.",
+                skills: ["Lãnh đạo", "Chiến lược", "Giao tiếp", "Đổi mới"],
+                salary: "Không giới hạn",
+                requirements: ["leadership", "innovation", "money", "recognition"]
+            },
+            "Tư vấn tâm lý": {
+                emoji: "🧠",
+                description: "Hỗ trợ và tư vấn về các vấn đề tâm lý, tinh thần cho mọi người.",
+                skills: ["Tâm lý học", "Lắng nghe", 
+
+"Giao tiếp", "Chăm sóc"],
+                salary: "18-50 triệu/tháng",
+                requirements: ["care", "helping", "communication", "patients"]
+            }
+        };
+
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+
+        // Quiz Functions
+        function startCareerQuiz() {
+            document.getElementById('start-screen').classList.remove('active');
+            document.getElementById('question-screen').classList.add('active');
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = careerQuestions[currentQuestionIndex];
+            document.getElementById('question-text').textContent = question.question;
+            document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+            
+            // Update progress
+            const progress = ((currentQuestionIndex + 1) / careerQuestions.length) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+            
+            // Generate answers
+            const answersContainer = document.getElementById('answers-container');
+
+            answersContainer.innerHTML = '';
+            
+            question.answers.forEach((answer, index) => {
+                const answerDiv = document.createElement('div');
+                answerDiv.className = 'answer-option';
+                answerDiv.innerHTML = `
+                    <span class="option-emoji">${answer.emoji}</span>
+                    <span class="option-text">${answer.text}</span>
+                `;
+                answerDiv.onclick = () => selectAnswer(index, answer.value);
+                answersContainer.appendChild(answerDiv);
+            });
+            
+            // Update navigation buttons
+            document.getElementById('prev-
+
+btn').style.display = currentQuestionIndex > 0 ? 'block' : 'none';
+            document.getElementById('next-btn').style.display = 'none';
+        }
+
+        function selectAnswer(index, value) {
+            // Remove previous selection
+            document.querySelectorAll('.answer-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selection to clicked option
+            document.querySelectorAll('.answer-option')[index].classList.add('selected');
+            
+            // Store answer
+            
+
+userAnswers[currentQuestionIndex] = value;
+            
+            // Show next button
+            document.getElementById('next-btn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < careerQuestions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion();
+
+                
+                // Restore previous answer if exists
+                if (userAnswers[currentQuestionIndex]) {
+                    const question = careerQuestions[currentQuestionIndex];
+                    const answerIndex = question.answers.findIndex(a => a.value === userAnswers[currentQuestionIndex]);
+                    if (answerIndex >= 0) {
+                        document.querySelectorAll('.answer-option')[answerIndex].classList.add('selected');
+                        document.getElementById('next-btn').style.display = 'block';
+                    }
+                }
+            }
+        }
+
+
+        function calculateCareerMatch() {
+            const answerCounts = {};
+            userAnswers.forEach(answer => {
+                answerCounts[answer] = (answerCounts[answer] || 0) + 1;
+            });
+
+            let bestMatch = null;
+            let bestScore = 0;
+
+            for (const [careerName, careerInfo] of Object.entries(careerDatabase)) {
+                let score = 0;
+                careerInfo.requirements.forEach(req => {
+                    if (answerCounts[req]) {
+                        score += answerCounts[req];
+                    }
+                });
+                
+                if (score > bestScore) {
+
+                    bestScore = score;
+                    bestMatch = { name: careerName, info: careerInfo, score };
+                }
+            }
+
+            // If no match found, return default
+            if (!bestMatch) {
+                bestMatch = {
+                    name: "Kế toán",
+                    info: careerDatabase["Kế toán"],
+                    score: 1
+                };
+            }
+
+            return bestMatch;
+        }
+
+        function showResults() {
+            document.getElementById('question-screen').classList.remove('active');
+
+            document.getElementById('results-screen').classList.add('active');
+            
+            const result = calculateCareerMatch();
+            const matchPercentage = Math.min(Math.round((result.score / userAnswers.length) * 100), 95);
+            
+            document.getElementById('career-result').innerHTML = `
+                <div class="career-emoji">${result.info.emoji}</div>
+                <div class="career-title">${result.name}</div>
+                <div class="career-match">Độ phù hợp: ${matchPercentage}%</div>
+                <div class="career-description">${result.info.description}</div>
+                <div class="career-skills">
+                    ${result.info.skills.map(skill => `<span class="skill-tag">${skill}</
+
+span>`).join('')}
+                </div>
+                <div style="margin-top: 1rem; color: #667eea; font-weight: 600;">
+                    Mức lương: ${result.info.salary}
+                </div>
+            `;
+        }
+
+        function restartQuiz() {
+            document.getElementById('results-screen').classList.remove('active');
+            document.getElementById('start-screen').classList.add('active');
+            currentQuestionIndex = 0;
+            userAnswers = [];
+        }
+
+        function shareResult() {
+            const result = calculateCareerMatch();
+            const text = `Tôi vừa hoàn thành 
+
+bài test định hướng nghề nghiệp và kết quả là: ${result.name}! Bạn cũng thử ngay tại Study With Me.`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Kết quả định hướng nghề nghiệp',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                // Fallback: copy to clipboard
+                alert('Kết quả của bạn: ' + result.name + '\nĐộ phù hợp cao! Bạn có thể chia sẻ kết quả này với bạn bè.');
+            }
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]')
+
+.forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
