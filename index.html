@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Study With Me - Tự Giác Bao Nhiều, Tự Do Bấy Nhiều</title>
+    <title>Thời Khóa Biểu - Study With Me</title>
     <style>
         * {
             margin: 0;
@@ -13,1094 +13,813 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+            min-height: 100vh;
+            padding: 20px;
             color: #333;
-            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="white" opacity="0.1"/><circle cx="80" cy="40" r="1" fill="white" opacity="0.1"/><circle cx="40" cy="80" r="1.5" fill="white" opacity="0.1"/></svg>');
+            animation: float 20s ease-in-out infinite;
 
         }
 
-        /* Header */
-        header {
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+
+        .current-time {
+            position: absolute;
+            top: 1rem;
+            right: 2rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            z-index: 2;
+        }
+
+        .main-content {
+            padding: 2rem;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+
+        .add-schedule-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-schedule-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .notification-status {
+            display: flex;
+
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #28a745;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(40, 167, 69, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+        }
+
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: 80px repeat(7, 1fr);
+            gap: 2px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .time-slot, .day-header, .schedule-cell {
+            background: white;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .day-header {
+
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+            font-weight: 600;
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        .time-slot {
+            background: linear-gradient(135deg, #f0f2ff 0%, #e8f0ff 100%);
+            font-weight: 600;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .schedule-cell {
+            min-height: 80px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .schedule-cell:hover {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e0f0ff 100%);
+            transform: scale(1.02);
+        }
+
+        .schedule-cell.has-class {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .schedule-cell.has-class:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+        }
+
+
+        .class-info {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .class-subject {
+            margin-bottom: 0.3rem;
+        }
+
+        .class-room {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
             position: fixed;
             top: 0;
             left: 0;
-            right: 0;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            padding: 1rem 0;
-            transition: all 0.3s ease;
-        }
-
-        nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-
-            padding: 0 2rem;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            font-size: 1.5rem;
-            font-weight: bold;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: #667eea;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-
-            overflow: hidden;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            color: white;
-            max-width: 800px;
-            padding: 0 2rem;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            font-weight: 700;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .tagline {
-            font-size: clamp(1.2rem, 3vw, 1.8rem);
-
-            font-weight: 300;
-            margin-bottom: 2rem;
-            font-style: italic;
-            opacity: 0.9;
-        }
-
-        .hero-description {
-            font-size: 1.2rem;
-            margin-bottom: 3rem;
-            opacity: 0.9;
-            line-height: 1.8;
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 15px 40px;
-            background: rgba(255, 255, 255, 0.2);
-            border: 2px solid white;
-            color: white;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
-        }
-
-        .cta-button:hover {
-            background: white;
-            color: #667eea;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(255,255,255,0.3);
-        }
-
-        /* Container */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        .section-title {
-            text-align: center;
-
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 4rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* Career Guidance Section */
-        .career-guidance {
-            padding: 100px 0;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .career-guidance .section-title {
-            color: white;
-
-            -webkit-text-fill-color: white;
-        }
-
-        .career-intro {
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto 4rem;
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
-
-        .career-quiz-container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 25px;
-            overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-        }
-
-        .quiz-screen {
-            display: none;
-            padding: 3rem;
-            color: #333;
-            min-height: 500px;
-        }
-
-        .quiz-screen.active {
-            display: block;
-        }
-
-        /* Quiz Start Screen */
-        .quiz-welcome {
-            text-align: center;
-        }
-
-        .quiz-welcome h3 {
-            font-size: 2.2rem;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .quiz-welcome p {
-            font-size: 1.1rem;
-            color: #666;
-            margin-bottom: 3rem;
-            line-height: 1.6;
-        }
-
-        .quiz-stats {
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            margin-bottom: 3rem;
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-item strong {
-            display: block;
-            font-size: 2rem;
-            color: #667eea;
-            font-weight: 700;
-        }
-
-        .stat-item span {
-            color: #666;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .start-quiz-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 18px 50px;
-            border: none;
-            border-radius: 50px;
-
-            font-size: 1.2rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .start-quiz-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
-        }
-
-        /* Quiz Progress */
-        .quiz-progress {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 3rem;
-            padding: 0 1rem;
-        }
-
-        .progress-bar {
-
-            flex: 1;
-            height: 8px;
-            background: #e0e0e0;
-            border-radius: 10px;
-            margin-right: 2rem;
-            overflow: hidden;
-        }
-
-        .progress-fill {
+            width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 10px;
-            transition: width 0.3s ease;
-            width: 12.5%;
+
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
         }
 
-        .progress-text {
-            color: #667eea;
-            font-weight: 600;
-            white-space: nowrap;
-
-        }
-
-        /* Question Container */
-        .question-container {
-            margin-bottom: 3rem;
-        }
-
-        #question-text {
-            font-size: 1.8rem;
-            color: #333;
-            margin-bottom: 2rem;
-            text-align: center;
-            font-weight: 600;
-        }
-
-        .answers-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1rem;
-        }
-
-        .answer-option {
-            background: #f8f9ff;
-            border: 2px solid #e0e0e0;
-            border-radius: 15px;
-            padding: 1.5rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .answer-option:hover {
-            border-color: #667eea;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.15);
-        }
-
-        .answer-option.selected {
-            border-color: #667eea;
-            background: linear-
-
-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-            transform: translateY(-2px);
-        }
-
-        .answer-option .option-emoji {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-            display: block;
-        }
-
-        .answer-option .option-text {
-            font-weight: 500;
-            color: #333;
-        }
-
-        /* Quiz Navigation */
-        .quiz-navigation {
+        .modal.active {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: center;
         }
 
-        .nav-btn {
-            padding: 12px 30px;
-            border: 2px solid #667eea;
-            border-radius: 25px;
-            background: transparent;
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transform: scale(0.7);
+            transition: transform 0.3s ease;
+        }
+
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h3 {
             color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .modal-actions {
+
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
         }
 
-        .nav-btn:hover {
-            background: #667eea;
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #666;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn:hover {
             transform: translateY(-2px);
         }
 
-        .next-btn {
-            background: #667eea;
+        .btn-danger {
+            background: #dc3545;
             color: white;
         }
 
-        .next-btn:hover {
-            background: #5a6fd8;
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 
+
+100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1001;
+            max-width: 350px;
         }
 
-        /* Results Screen */
-        .results-container {
-            text-align: center;
+        .notification.show {
+            transform: translateX(0);
         }
 
-        .results-container h3 {
-            font-size: 2.2rem;
-            color: #333;
+        .notification-content h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .notification-time {
+            font-size: 0.9rem;
+            opacity: 0.9;
+
+        }
+
+        .close-notification {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+
+        .close-notification:hover {
+            opacity: 1;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: 
+
+repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
             margin-bottom: 2rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
         }
 
-        .career-result {
-
+        .stat-card {
             background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%);
-            border-radius: 20px;
-            padding: 3rem;
-            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
             border: 2px solid #e0e0ff;
         }
 
-        .career-title {
+        .stat-number {
             font-size: 2rem;
-            color: #667eea;
             font-weight: 700;
-            margin-bottom: 1rem;
-        }
-
-        .career-emoji {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        .career-description {
-
-            color: #666;
-            line-height: 1.8;
-            margin-bottom: 2rem;
-            font-size: 1.1rem;
-        }
-
-        .career-skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            justify-content: center;
-            margin-bottom: 2rem;
-        }
-
-        .skill-tag {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-
-            font-weight: 500;
-        }
-
-        .career-match {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #28a745;
-            margin-bottom: 1rem;
-        }
-
-        .result-actions {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .restart-btn, .share-btn {
-            padding: 12px 30px;
-            border: 2px solid #667eea;
-            border-radius: 25px;
-            font-weight: 600;
-
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .restart-btn {
-            background: transparent;
             color: #667eea;
+            margin-bottom: 0.5rem;
         }
 
-        .restart-btn:hover {
-            background: #667eea;
-            color: white;
-        }
 
-        .share-btn {
-            background: #28a745;
-            color: white;
-            border-color: #28a745;
-        }
-
-        .share-btn:hover {
-
-            background: #218838;
-            border-color: #218838;
-        }
-
-        /* Footer */
-        footer {
-            background: #2c3e50;
-            color: white;
-            padding: 4rem 2rem 2rem;
-            text-align: center;
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
         }
 
         /* Responsive */
         @media (max-width: 768px) {
-            .nav-links {
-                display: none;
+            .schedule-grid {
+                font-size: 0.8rem;
             }
             
-            .quiz-stats {
-                flex-direction: column;
-                gap: 1rem;
+            .schedule-cell {
+                min-height: 60px;
+                padding: 0.5rem;
             }
-
-
-            .answers-grid {
-                grid-template-columns: 1fr;
+            
+            .header h1 {
+                font-size: 2rem;
             }
+            
+            .current-time {
 
-            .quiz-navigation {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .result-actions {
-                flex-direction: column;
-                align-items: center;
+                position: static;
+                text-align: center;
+                margin-top: 1rem;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <nav>
-            <div class="logo">🌸 Study With 
-
-Me</div>
-            <ul class="nav-links">
-                <li><a href="#home">Trang chủ</a></li>
-                <li><a href="#career">Định hướng</a></li>
-                <li><a href="#about">Về chúng tôi</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <h1>Study With Me</h1>
-            <p class="tagline">"Tự Giác Bao Nhiều - Tự Do Bấy Nhiều"</p>
-            <p class="hero-description">
-                Khám phá những phương pháp học tập hiệu quả, tìm cảm hứng từ những câu chuyện thành công, 
-
-                và xây dựng thói quen học tập tự giác để đạt được ước mơ của bạn.
-            </p>
-            <a href="#career" class="cta-button">Khám phá ngay</a>
+    <div class="container">
+        <div class="header">
+            <div class="current-time" id="current-time"></div>
+            <h1>📅 Thời Khóa Biểu Study With Me</h1>
+            <p>Quản lý lịch học thông minh với nhắc nhở tự động</p>
         </div>
-    </section>
 
-    <!-- Career Guidance Section -->
-    <section class="career-guidance" id="career">
-        <div class="container">
-            <h2 class="section-title">Định Hướng Nghề Nghiệp</h2>
-            <div class="career-intro">
-                <p>Khám phá nghề nghiệp phù hợp với bạn thông qua bài trắc nghiệm thông minh. Chỉ cần 5 phút để tìm ra con đường sự nghiệp lý tưởng!</p>
+        <div class="main-content">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" 
+
+id="total-classes">0</div>
+                    <div class="stat-label">Tổng số tiết học</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="today-classes">0</div>
+                    <div class="stat-label">Tiết học hôm nay</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="next-class">--:--</div>
+                    <div class="stat-label">Tiết học tiếp theo</div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="add-schedule-btn" onclick="openModal()">+ Thêm Lịch Học</button>
+
+                <div class="notification-status">
+                    <div class="status-indicator"></div>
+                    <span>Thông báo đã bật</span>
+                </div>
+            </div>
+
+            <div class="schedule-grid" id="schedule-grid">
+                <div class="time-slot"></div>
+                <div class="day-header">Thứ 2</div>
+                <div class="day-header">Thứ 3</div>
+                <div class="day-header">Thứ 4</div>
+                <div class="day-header">Thứ 5</div>
+                <div class="day-header">Thứ 6</div>
+                <div class="day-header">Thứ 7</div>
+
+                <div class="day-header">Chủ nhật</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="schedule-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Thêm Lịch Học</h3>
+                <p>Điền thông tin chi tiết về môn học</p>
             </div>
             
-            <div class="career-quiz-container">
+            <form id="schedule-form">
+                <div class="form-group">
+                    <label>Tên môn học:</label>
+                    <input type="text" id="subject" required placeholder="VD: Toán học, Vật 
 
-                <!-- Quiz Start Screen -->
-                <div class="quiz-screen active" id="start-screen">
-                    <div class="quiz-welcome">
-                        <h3>Tìm Kiếm Nghề Nghiệp Lý Tưởng</h3>
-                        <p>Hãy trả lời một số câu hỏi để chúng tôi đưa ra gợi ý nghề nghiệp phù hợp nhất với bạn.</p>
-                        <div class="quiz-stats">
-                            <div class="stat-item">
-                                <strong>15</strong>
-                                <span>câu hỏi</span>
-                            </div>
-                            <div class="stat-item">
-                                <strong>8</strong>
-                                <span>phút</span>
-                            </div>
-                            <div class="stat-item">
-                                <strong>95%</strong>
-                                <span>chính xác</span>
-                            </div>
-                        </div>
-
-                        <button class="start-quiz-btn" onclick="startCareerQuiz()">Bắt đầu</button>
-                    </div>
+lý...">
                 </div>
-
-                <!-- Question Screens -->
-                <div class="quiz-screen" id="question-screen">
-                    <div class="quiz-progress">
-                        <div class="progress-bar">
-                            <div class="progress-fill" id="progress-fill"></div>
-                        </div>
-                        <span class="progress-text">Câu <span id="current-question">1</span> / 15</span>
-                    </div>
-
-                    <div class="question-container">
-                        <h3 id="question-text">Bạn 
-
-thích môn học nào nhất?</h3>
-                        <div class="answers-grid" id="answers-container">
-                            <!-- Answers will be populated by JavaScript -->
-                        </div>
-                    </div>
-
-                    <div class="quiz-navigation">
-                        <button class="nav-btn prev-btn" onclick="previousQuestion()" id="prev-btn" style="display: none;">Quay lại</button>
-                        <button class="nav-btn next-btn" onclick="nextQuestion()" id="next-btn" style="display: none;">Tiếp tục</button>
-                    </div>
+                
+                <div class="form-group">
+                    <label>Phòng học:</label>
+                    <input type="text" id="room" placeholder="VD: A101, Lab 2...">
                 </div>
+                
+                <div class="form-group">
+                    <label>Ngày trong tuần:</label>
+                    <select id="day" required>
+                        <option value="1">Thứ 2</option>
+                        <option value="2">Thứ 3</option>
+                        <option value="3">Thứ 4</option>
+                        <option value="4">Thứ 5</option>
+                        <option value="5">Thứ 6</
 
-                <!-- Results Screen -->
-                <div class="quiz-screen" 
-
-id="results-screen">
-                    <div class="results-container">
-                        <h3>Nghề Nghiệp Phù Hợp Với Bạn</h3>
-                        <div class="career-result" id="career-result">
-                            <!-- Results will be populated by JavaScript -->
-                        </div>
-                        <div class="result-actions">
-                            <button class="restart-btn" onclick="restartQuiz()">Làm lại</button>
-                            <button class="share-btn" onclick="shareResult()">Chia sẻ</button>
-                        </div>
-                    </div>
+option>
+                        <option value="6">Thứ 7</option>
+                        <option value="0">Chủ nhật</option>
+                    </select>
                 </div>
-            </div>
+                
+                <div class="form-group">
+                    <label>Thời gian bắt đầu:</label>
+                    <input type="time" id="start-time" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Thời gian kết thúc:</label>
+                    <input type="time" id="end-time" required>
+                </div>
+                
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Hủy</button>
+                    <button type="button" class="btn btn-danger" id="delete-btn" onclick="deleteSchedule()" style="display: none;">Xóa</button>
+                    <button type="submit" class="btn btn-primary">Lưu</button>
+                </div>
+            </form>
         </div>
-    </section>
+    </div>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 Study With Me. Tự giác bao nhiều - Tự do bấy nhiều.</p>
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <button class="close-notification" onclick="closeNotification()">&times;</button>
+        <div class="notification-content">
+
+            <h4 id="notification-title">Đã đến giờ học rồi!</h4>
+            <p id="notification-message">Bạn đã chuẩn bị gì chưa? Cố gắng học tập nhé!</p>
+            <div class="notification-time" id="notification-time"></div>
         </div>
-    </footer>
+    </div>
 
     <script>
-        // Career Quiz Data
-        const careerQuestions = [
-            {
-                question: "Bạn thích môn học nào nhất?",
-                answers: [
-                    { text: "Toán học", emoji: "🔢", value: "math" },
-                    { text: "Vật lý", emoji: "⚛️", value: "physics" },
-                    { text: "Hóa học", emoji: "🧪", value: "chemistry" },
-                    { text: "Sinh học", emoji: "🧬", 
-
-value: "biology" },
-                    { text: "Văn học", emoji: "📚", value: "literature" },
-                    { text: "Tiếng Anh", emoji: "🗣️", value: "english" }
-                ]
-            },
-            {
-                question: "Bạn có giỏi các kỹ năng mềm nào sau đây?",
-                answers: [
-                    { text: "Giao tiếp thuyết phục", emoji: "💬", value: "communication" },
-                    { text: "Lãnh đạo nhóm", emoji: "👥", value: "leadership" },
-                    { text: "Sáng tạo nghệ thuật", emoji: "🎨", value: "creativity" },
-                    { text: "Phân tích dữ liệu", emoji: "📊", value: "analysis" },
-                    { text: "Giải quyết vấn đề", emoji: "🔧", value: "problem_solving" },
-                    { text: "Tổ chức công việc", 
-
-emoji: "📋", value: "organization" }
-                ]
-            },
-            {
-                question: "Khả năng tư duy nào bạn tự tin nhất?",
-                answers: [
-                    { text: "Tư duy logic", emoji: "🧠", value: "logical" },
-                    { text: "Tư duy sáng tạo", emoji: "💡", value: "creative" },
-                    { text: "Tư duy phản biện", emoji: "🤔", value: "critical" },
-                    { text: "Tư duy hệ thống", emoji: "⚙️", value: "systematic" },
-                    { text: "Tư duy trực quan", emoji: "👁️", value: "intuitive" },
-                    { text: "Tư duy phân tích", emoji: "🔍", value: "analytical" }
-                ]
-            },
-            {
-                question: "Bạn thích làm việc 
-
-trong môi trường nào?",
-                answers: [
-                    { text: "Văn phòng hiện đại", emoji: "🏢", value: "office" },
-                    { text: "Phòng thí nghiệm", emoji: "🔬", value: "lab" },
-                    { text: "Ngoài trời tự nhiên", emoji: "🌳", value: "outdoor" },
-                    { text: "Tại nhà làm việc", emoji: "🏠", value: "home" },
-                    { text: "Bệnh viện/Phòng khám", emoji: "🏥", value: "hospital" },
-                    { text: "Trường học/Đại học", emoji: "🎓", value: "school" }
-                ]
-            },
-            {
-                question: "Hoạt động nào bạn thích nhất trong thời gian rảnh?",
-                answers: [
-                    { text: "Đọc sách, nghiên cứu", emoji: "📖", value: "research" },
-
-                    { text: "Vẽ, thiết kế", emoji: "🎨", value: "design" },
-                    { text: "Lập trình, công nghệ", emoji: "💻", value: "tech" },
-                    { text: "Thể thao, vận động", emoji: "⚽", value: "sports" },
-                    { text: "Giao lưu, kết nối", emoji: "🤝", value: "social" },
-                    { text: "Chăm sóc, giúp đỡ", emoji: "❤️", value: "care" }
-                ]
-            },
-            {
-                question: "Mức lương mong muốn của bạn?",
-                answers: [
-                    { text: "10-20 triệu/tháng", emoji: "💰", value: "low" },
-                    { text: "20-50 triệu/tháng", emoji: "💵", value: "medium" },
-                    { text: "50-100 triệu/tháng", emoji: "💎", value: "high" },
-
-                    { text: "Trên 100 triệu/tháng", emoji: "👑", value: "very_high" },
-                    { text: "Không quan trọng", emoji: "🤷", value: "flexible" },
-                    { text: "Chưa nghĩ đến", emoji: "💭", value: "undecided" }
-                ]
-            },
-            {
-                question: "Bạn thích làm việc với ai nhất?",
-                answers: [
-                    { text: "Trẻ em, học sinh", emoji: "👶", value: "children" },
-                    { text: "Người bệnh, cần giúp đỡ", emoji: "🏥", value: "patients" },
-                    { text: "Đồng nghiệp chuyên môn", emoji: "👨‍💼", value: "professionals" },
-                    { text: "Khách hàng, công chúng", emoji: "👥", value: "customers" },
-                    { text: "Máy móc, công nghệ", emoji: "🤖", value: "technology" },
-
-                    { text: "Làm việc một mình", emoji: "🧘", value: "alone" }
-                ]
-            },
-            {
-                question: "Điều gì thúc đẩy bạn nhất trong công việc?",
-                answers: [
-                    { text: "Giúp đỡ người khác", emoji: "🤲", value: "helping" },
-                    { text: "Sáng tạo, đổi mới", emoji: "🚀", value: "innovation" },
-                    { text: "Thành công tài chính", emoji: "💰", value: "money" },
-                    { text: "Danh tiếng, uy tín", emoji: "🏆", value: "recognition" },
-                    { text: "Học hỏi kiến thức mới", emoji: "🎓", value: "learning" },
-                    { text: "Ổn định, bảo đảm", emoji: "🛡️", value: "security" }
-                ]
-            },
-
-            {
-                question: "Bạn thường xử lý áp lực công việc như thế nào?",
-                answers: [
-                    { text: "Lập kế hoạch chi tiết", emoji: "📋", value: "planning" },
-                    { text: "Tìm giải pháp sáng tạo", emoji: "💡", value: "creative_solution" },
-                    { text: "Hợp tác với đồng nghiệp", emoji: "🤝", value: "teamwork" },
-                    { text: "Phân tích dữ liệu kỹ lưỡng", emoji: "📊", value: "analysis" },
-                    { text: "Giữ bình tĩnh và tập trung", emoji: "🧘", value: "calm" },
-                    { text: "Học hỏi từ kinh nghiệm", emoji: "📚", value: "experience" }
-                ]
-            },
-            {
-                question: "Loại dự án nào bạn muốn tham gia nhất?",
-                answers: [
-
-                    { text: "Nghiên cứu khoa học", emoji: "🔬", value: "research_project" },
-                    { text: "Phát triển sản phẩm mới", emoji: "🆕", value: "product_dev" },
-                    { text: "Chiến dịch marketing", emoji: "📢", value: "marketing" },
-                    { text: "Dự án xã hội, từ thiện", emoji: "❤️", value: "social_project" },
-                    { text: "Xây dựng hệ thống", emoji: "🏗️", value: "system_build" },
-                    { text: "Đào tạo, giáo dục", emoji: "🎓", value: "education_project" }
-                ]
-            },
-            {
-                question: "Bạn học tốt nhất qua phương pháp nào?",
-                answers: [
-                    { text: "Đọc sách, tài liệu", emoji: "📖", value: "reading" },
-                    { text: "Thực hành trực tiếp", emoji: "🛠️", value: "hands_on" },
-
-                    { text: "Thảo luận nhóm", emoji: "💬", value: "discussion" },
-                    { text: "Xem video, hình ảnh", emoji: "🎥", value: "visual" },
-                    { text: "Nghiên cứu độc lập", emoji: "🔍", value: "independent" },
-                    { text: "Hướng dẫn từ mentor", emoji: "👨‍🏫", value: "mentorship" }
-                ]
-            },
-            {
-                question: "Khi gặp vấn đề khó, bạn thường làm gì trước tiên?",
-                answers: [
-                    { text: "Tìm hiểu nguyên nhân gốc rễ", emoji: "🕵️", value: "root_cause" },
-                    { text: "Brainstorm ý tưởng mới", emoji: "💭", value: "brainstorm" },
-                    { text: "Hỏi ý kiến chuyên gia", emoji: "👥", value: "expert_advice" },
-                    { text: "Thử nghiệm từng bước", emoji: "🧪", value: "experiment" },
-
-                    { text: "Nghiên cứu giải pháp có sẵn", emoji: "📚", value: "research_solution" },
-                    { text: "Chia nhỏ thành vấn đề đơn giản", emoji: "🧩", value: "break_down" }
-                ]
-            },
-            {
-                question: "Bạn cảm thấy năng suất nhất vào thời gian nào?",
-                answers: [
-                    { text: "Sáng sớm (6-9h)", emoji: "🌅", value: "early_morning" },
-                    { text: "Buổi sáng (9-12h)", emoji: "☀️", value: "morning" },
-                    { text: "Buổi chiều (13-17h)", emoji: "🌤️", value: "afternoon" },
-                    { text: "Buổi tối (18-22h)", emoji: "🌆", value: "evening" },
-                    { text: "Đêm khuya (22h+)", emoji: "🌙", value: "night" },
-
-                    { text: "Linh hoạt theo công việc", emoji: "🔄", value: "flexible" }
-                ]
-            },
-            {
-                question: "Điều gì khiến bạn cảm thấy thành công nhất?",
-                answers: [
-                    { text: "Hoàn thành mục tiêu cá nhân", emoji: "🎯", value: "personal_goals" },
-                    { text: "Được công nhận chuyên môn", emoji: "🏅", value: "professional_recognition" },
-                    { text: "Tạo ra tác động tích cực", emoji: "🌟", value: "positive_impact" },
-                    { text: "Phát triển kỹ năng mới", emoji: "📈", value: "skill_growth" },
-                    { text: "Thu nhập ổn định cao", emoji: "💎", value: "financial_success" },
-                    { text: "Cân bằng cuộc sống - công việc", emoji: "⚖️", value: 
-
-"work_life_balance" }
-                ]
-            }
+        let schedules = JSON.parse(localStorage.getItem('studySchedules')) || [];
+        let currentEditId = null;
+        const timeSlots = [
+            '06:00', '07:00', '08:00', '09:00', '10:00', '11:00',
+            '12:00', '13:00', '14:00', '15:00', '16:00', '17:00',
+            '18:00', '19:00', '20:00', '21:00', '22:00'
         ];
 
-        const careerDatabase = {
-            "Kỹ sư Phần mềm": {
-                emoji: "💻",
-                description: "Thiết kế và phát triển các ứng dụng phần mềm, website và hệ thống công nghệ thông tin.",
-                skills: ["Lập trình", "Tư duy logic", "Giải quyết vấn đề", "Công nghệ"],
-                salary: "25-80 triệu/tháng",
-                requirements: ["math", "tech", "logical", "problem_solving", "technology"]
-            },
-            "Bác sĩ": {
-                emoji: "👨‍⚕️",
-                description: "Chẩn đoán, điều trị bệnh và chăm sóc sức khỏe cho bệnh nhân.",
-
-                skills: ["Y học", "Giao tiếp", "Chăm sóc", "Phân tích"],
-                salary: "30-100 triệu/tháng",
-                requirements: ["biology", "care", "patients", "helping", "hospital"]
-            },
-            "Giáo viên": {
-                emoji: "👩‍🏫",
-                description: "Giảng dạy và truyền đạt kiến thức cho học sinh, sinh viên.",
-                skills: ["Giảng dạy", "Giao tiếp", "Kiên nhẫn", "Sáng tạo"],
-                salary: "15-35 triệu/tháng",
-                requirements: ["literature", "communication", "children", "school", "helping"]
-            },
-            "Kỹ sư Cơ khí": {
-                emoji: "⚙️",
-                description: "Thiết kế, chế tạo và bảo trì các máy móc, thiết bị cơ khí.",
-                skills: ["Cơ khí", "Thiết kế", "Tư duy kỹ thuật", "Vật lý"],
-
-                salary: "20-60 triệu/tháng",
-                requirements: ["physics", "systematic", "technology", "problem_solving"]
-            },
-            "Nhà thiết kế": {
-                emoji: "🎨",
-                description: "Sáng tạo và thiết kế các sản phẩm nghệ thuật, đồ họa, thời trang.",
-                skills: ["Sáng tạo", "Nghệ thuật", "Thẩm mỹ", "Công nghệ"],
-                salary: "15-50 triệu/tháng",
-                requirements: ["creativity", "creative", "design", "innovation"]
-            },
-            "Kế toán": {
-                emoji: "💼",
-                description: "Quản lý tài chính, lập báo cáo và kiểm toán cho doanh nghiệp.",
-                skills: ["Toán học", "Tỉ mỉ", "Tổ 
-
-chức", "Phân tích"],
-                salary: "12-40 triệu/tháng",
-                requirements: ["math", "organization", "analysis", "office"]
-            },
-            "Nhà báo": {
-                emoji: "📰",
-                description: "Thu thập tin tức, viết bài và truyền thông thông tin đến công chúng.",
-                skills: ["Viết lách", "Giao tiếp", "Tư duy phản biện", "Sáng tạo"],
-                salary: "15-45 triệu/tháng",
-                requirements: ["literature", "communication", "critical", "social"]
-            },
-            "Nhà khoa học": {
-                emoji: "🔬",
-                description: "Nghiên cứu và khám phá các hiện tượng tự nhiên, phát triển khoa học.",
-                skills: ["Nghiên cứu", "Phân tích", 
-
-"Tư duy logic", "Kiên nhẫn"],
-                salary: "20-80 triệu/tháng",
-                requirements: ["physics", "chemistry", "biology", "research", "lab", "analytical"]
-            },
-            "Doanh nhân": {
-                emoji: "🚀",
-                description: "Khởi nghiệp và điều hành doanh nghiệp, tạo ra giá trị kinh tế.",
-                skills: ["Lãnh đạo", "Chiến lược", "Giao tiếp", "Đổi mới"],
-                salary: "Không giới hạn",
-                requirements: ["leadership", "innovation", "money", "recognition"]
-            },
-            "Tư vấn tâm lý": {
-                emoji: "🧠",
-                description: "Hỗ trợ và tư vấn về các vấn đề tâm lý, tinh thần cho mọi người.",
-                skills: ["Tâm lý học", "Lắng nghe", 
-
-"Giao tiếp", "Chăm sóc"],
-                salary: "18-50 triệu/tháng",
-                requirements: ["care", "helping", "communication", "patients"]
-            }
-        };
-
-        let currentQuestionIndex = 0;
-        let userAnswers = [];
-
-        // Quiz Functions
-        function startCareerQuiz() {
-            document.getElementById('start-screen').classList.remove('active');
-            document.getElementById('question-screen').classList.add('active');
-            currentQuestionIndex = 0;
-            userAnswers = [];
-            showQuestion();
-        }
-
-        function showQuestion() {
-            const question = careerQuestions[currentQuestionIndex];
-            document.getElementById('question-text').textContent = question.question;
-            document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            generateScheduleGrid();
+            updateCurrentTime();
+            updateStats();
+            requestNotificationPermission();
+            checkUpcomingClasses();
             
-            // Update progress
-            const progress = ((currentQuestionIndex + 1) / careerQuestions.length) * 100;
-            document.getElementById('progress-fill').style.width = progress + '%';
-            
-            // Generate answers
-            const answersContainer = document.getElementById('answers-container');
-
-            answersContainer.innerHTML = '';
-            
-            question.answers.forEach((answer, index) => {
-                const answerDiv = document.createElement('div');
-                answerDiv.className = 'answer-option';
-                answerDiv.innerHTML = `
-                    <span class="option-emoji">${answer.emoji}</span>
-                    <span class="option-text">${answer.text}</span>
-                `;
-                answerDiv.onclick = () => selectAnswer(index, answer.value);
-                answersContainer.appendChild(answerDiv);
-            });
-            
-            // Update navigation buttons
-            document.getElementById('prev-
-
-btn').style.display = currentQuestionIndex > 0 ? 'block' : 'none';
-            document.getElementById('next-btn').style.display = 'none';
-        }
-
-        function selectAnswer(index, value) {
-            // Remove previous selection
-            document.querySelectorAll('.answer-option').forEach(option => {
-                option.classList.remove('selected');
-            });
-            
-            // Add selection to clicked option
-            document.querySelectorAll('.answer-option')[index].classList.add('selected');
-            
-            // Store answer
-            
-
-userAnswers[currentQuestionIndex] = value;
-            
-            // Show next button
-            document.getElementById('next-btn').style.display = 'block';
-        }
-
-        function nextQuestion() {
-            if (currentQuestionIndex < careerQuestions.length - 1) {
-                currentQuestionIndex++;
-                showQuestion();
-            } else {
-                showResults();
-            }
-        }
-
-        function previousQuestion() {
-            if (currentQuestionIndex > 0) {
-                currentQuestionIndex--;
-                showQuestion();
-
-                
-                // Restore previous answer if exists
-                if (userAnswers[currentQuestionIndex]) {
-                    const question = careerQuestions[currentQuestionIndex];
-                    const answerIndex = question.answers.findIndex(a => a.value === userAnswers[currentQuestionIndex]);
-                    if (answerIndex >= 0) {
-                        document.querySelectorAll('.answer-option')[answerIndex].classList.add('selected');
-                        document.getElementById('next-btn').style.display = 'block';
-                    }
-                }
-            }
-        }
-
-
-        function calculateCareerMatch() {
-            const answerCounts = {};
-            userAnswers.forEach(answer => {
-                answerCounts[answer] = (answerCounts[answer] || 0) + 1;
-            });
-
-            let bestMatch = null;
-            let bestScore = 0;
-
-            for (const [careerName, careerInfo] of Object.entries(careerDatabase)) {
-                let score = 0;
-                careerInfo.requirements.forEach(req => {
-                    if (answerCounts[req]) {
-                        score += answerCounts[req];
-                    }
-                });
-                
-                if (score > bestScore) {
-
-                    bestScore = score;
-                    bestMatch = { name: careerName, info: careerInfo, score };
-                }
-            }
-
-            // If no match found, return default
-            if (!bestMatch) {
-                bestMatch = {
-                    name: "Kế toán",
-                    info: careerDatabase["Kế toán"],
-                    score: 1
-                };
-            }
-
-            return bestMatch;
-        }
-
-        function showResults() {
-            document.getElementById('question-screen').classList.remove('active');
-
-            document.getElementById('results-screen').classList.add('active');
-            
-            const result = calculateCareerMatch();
-            const matchPercentage = Math.min(Math.round((result.score / userAnswers.length) * 100), 95);
-            
-            document.getElementById('career-result').innerHTML = `
-                <div class="career-emoji">${result.info.emoji}</div>
-                <div class="career-title">${result.name}</div>
-                <div class="career-match">Độ phù hợp: ${matchPercentage}%</div>
-                <div class="career-description">${result.info.description}</div>
-                <div class="career-skills">
-                    ${result.info.skills.map(skill => `<span class="skill-tag">${skill}</
-
-span>`).join('')}
-                </div>
-                <div style="margin-top: 1rem; color: #667eea; font-weight: 600;">
-                    Mức lương: ${result.info.salary}
-                </div>
-            `;
-        }
-
-        function restartQuiz() {
-            document.getElementById('results-screen').classList.remove('active');
-            document.getElementById('start-screen').classList.add('active');
-            currentQuestionIndex = 0;
-            userAnswers = [];
-        }
-
-        function shareResult() {
-            const result = calculateCareerMatch();
-            const text = `Tôi vừa hoàn thành 
-
-bài test định hướng nghề nghiệp và kết quả là: ${result.name}! Bạn cũng thử ngay tại Study With Me.`;
-            
-            if (navigator.share) {
-                navigator.share({
-                    title: 'Kết quả định hướng nghề nghiệp',
-                    text: text,
-                    url: window.location.href
-                });
-            } else {
-                // Fallback: copy to clipboard
-                alert('Kết quả của bạn: ' + result.name + '\nĐộ phù hợp cao! Bạn có thể chia sẻ kết quả này với bạn bè.');
-            }
-        }
-
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]')
-
-.forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
+            // Update time every minute
+            setInterval(updateCurrentTime, 60000);
+            // Check for classes every minute
+            setInterval(checkUpcomingClasses, 60000);
         });
 
-        // Header scroll effect
-        window.addEventListener('scroll', () => {
-            const header = document.querySelector('header');
-            if (window.scrollY > 100) {
+        function updateCurrentTime() {
+            const now = new Date();
+            const timeString = now.toLocaleString('vi-VN', {
 
-                header.style.background = 'rgba(255, 255, 255, 0.98)';
-                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            document.getElementById('current-time').textContent = timeString;
+        }
+
+        function generateScheduleGrid() {
+            const grid = document.getElementById('schedule-grid');
+            
+            // Clear existing content except headers
+            const headers = grid.querySelectorAll('.day-header, .time-slot');
+            grid.innerHTML = '';
+
+            headers.forEach(header => grid.appendChild(header));
+
+            timeSlots.forEach(time => {
+                // Add time slot
+                const timeSlot = document.createElement('div');
+                timeSlot.className = 'time-slot';
+                timeSlot.textContent = time;
+                grid.appendChild(timeSlot);
+
+                // Add cells for each day
+                for (let day = 1; day <= 7; day++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'schedule-cell';
+                    cell.dataset.day = day % 7; // Convert to 0-6 format
+                    cell.dataset.time = time;
+                    cell.onclick = () => openModal(day % 7, time);
+                    
+
+                    // Check if there's a schedule for this slot
+                    const schedule = findSchedule(day % 7, time);
+                    if (schedule) {
+                        cell.classList.add('has-class');
+                        cell.innerHTML = `
+                            <div class="class-info">
+                                <div class="class-subject">${schedule.subject}</div>
+                                <div class="class-room">${schedule.room || ''}</div>
+                            </div>
+                        `;
+                    }
+                    
+                    grid.appendChild(cell);
+                }
+            });
+        }
+
+        function findSchedule(day, time) {
+
+            return schedules.find(s => s.day === day && s.startTime === time);
+        }
+
+        function openModal(day = null, time = null) {
+            const modal = document.getElementById('schedule-modal');
+            const form = document.getElementById('schedule-form');
+            const deleteBtn = document.getElementById('delete-btn');
+            
+            if (day !== null && time !== null) {
+                // Check if editing existing schedule
+                const existingSchedule = findSchedule(day, time);
+                if (existingSchedule) {
+                    // Edit mode
+
+                    document.getElementById('modal-title').textContent = 'Chỉnh sửa lịch học';
+                    document.getElementById('subject').value = existingSchedule.subject;
+                    document.getElementById('room').value = existingSchedule.room || '';
+                    document.getElementById('day').value = existingSchedule.day;
+                    document.getElementById('start-time').value = existingSchedule.startTime;
+                    document.getElementById('end-time').value = existingSchedule.endTime;
+                    currentEditId = existingSchedule.id;
+                    deleteBtn.style.display = 'block';
+                } else {
+                    // Add mode with pre-filled 
+
+time
+                    document.getElementById('modal-title').textContent = 'Thêm lịch học';
+                    form.reset();
+                    document.getElementById('day').value = day;
+                    document.getElementById('start-time').value = time;
+                    currentEditId = null;
+                    deleteBtn.style.display = 'none';
+                }
             } else {
-                header.style.background = 'rgba(255, 255, 255, 0.95)';
-                header.style.boxShadow = 'none';
+                // Add mode
+                document.getElementById('modal-title').textContent = 'Thêm lịch học';
+                form.reset();
+                currentEditId = null;
+                deleteBtn.style.display = 'none';
+
+            }
+            
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('schedule-modal');
+            modal.classList.remove('active');
+            currentEditId = null;
+        }
+
+        function saveSchedule(event) {
+            event.preventDefault();
+            
+            const formData = {
+                id: currentEditId || Date.now(),
+                subject: document.getElementById('subject').value,
+                room: document.getElementById('room').value,
+
+                day: parseInt(document.getElementById('day').value),
+                startTime: document.getElementById('start-time').value,
+                endTime: document.getElementById('end-time').value
+            };
+
+            if (currentEditId) {
+                // Update existing
+                const index = schedules.findIndex(s => s.id === currentEditId);
+                schedules[index] = formData;
+            } else {
+                // Add new
+                schedules.push(formData);
+            }
+
+            localStorage.setItem('studySchedules', JSON.stringify(schedules));
+            generateScheduleGrid();
+            updateStats();
+            closeModal();
+            
+            showNotification('Thành công!', 'Lịch học đã được lưu.', new Date().toLocaleTimeString('vi-VN'));
+        }
+
+        function deleteSchedule() {
+            if (currentEditId && confirm('Bạn có chắc chắn muốn xóa lịch học này?')) {
+                schedules = schedules.filter(s => s.id !== currentEditId);
+                localStorage.setItem('studySchedules', JSON.stringify(schedules));
+                generateScheduleGrid();
+                updateStats();
+
+                closeModal();
+                
+                showNotification('Đã xóa!', 'Lịch học đã được xóa khỏi thời khóa biểu.', new Date().toLocaleTimeString('vi-VN'));
+            }
+        }
+
+        function updateStats() {
+            const totalClasses = schedules.length;
+            const today = new Date().getDay();
+            const todayClasses = schedules.filter(s => s.day === today).length;
+            
+            document.getElementById('total-classes').textContent = totalClasses;
+            document.getElementById('today-classes').textContent = todayClasses;
+            
+            // Find next class
+            const now = new Date();
+
+            const currentTime = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+            const currentDay = now.getDay();
+            
+            let nextClass = null;
+            let minTimeDiff = Infinity;
+            
+            schedules.forEach(schedule => {
+                const scheduleDate = new Date();
+                const dayDiff = (schedule.day - currentDay + 7) % 7;
+                scheduleDate.setDate(scheduleDate.getDate() + dayDiff);
+                
+                const [hour, minute] = schedule.startTime.split(':');
+                scheduleDate.setHours(parseInt(hour), 
+
+parseInt(minute), 0, 0);
+                
+                const timeDiff = scheduleDate - now;
+                if (timeDiff > 0 && timeDiff < minTimeDiff) {
+                    minTimeDiff = timeDiff;
+                    nextClass = schedule;
+                }
+            });
+            
+            if (nextClass) {
+                document.getElementById('next-class').textContent = nextClass.startTime;
+            } else {
+                document.getElementById('next-class').textContent = '--:--';
+            }
+        }
+
+        function checkUpcomingClasses() {
+            const now = new Date();
+
+            const currentDay = now.getDay();
+            const currentTime = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+            
+            schedules.forEach(schedule => {
+                if (schedule.day === currentDay && schedule.startTime === currentTime) {
+                    const messages = [
+                        `Đã đến giờ học ${schedule.subject} rồi! Bạn đã chuẩn bị gì chưa?`,
+                        `Tiết ${schedule.subject} sắp bắt đầu! Cố gắng học tập nhé!`,
+                        `Đừng quên tiết ${schedule.subject} nhé! Chúc bạn học tốt!`,
+                        `Giờ học ${schedule.subject} đã đến! Hãy tập trung học bài nhé!`
+
+                    ];
+                    
+                    const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                    
+                    showNotification(
+                        `📚 ${schedule.subject}`,
+                        randomMessage,
+                        `${schedule.startTime} - ${schedule.room || 'Không có phòng'}`
+                    );
+                    
+                    // Browser notification
+                    if (Notification.permission === 'granted') {
+                        new Notification(`Study With Me - ${schedule.subject}`, {
+                            body: randomMessage,
+                            icon: '/favicon.ico'
+                        });
+                    }
+
+                }
+            });
+        }
+
+        function showNotification(title, message, time) {
+            const notification = document.getElementById('notification');
+            document.getElementById('notification-title').textContent = title;
+            document.getElementById('notification-message').textContent = message;
+            document.getElementById('notification-time').textContent = time;
+            
+            notification.classList.add('show');
+            
+            // Auto hide after 10 seconds
+            setTimeout(() => {
+
+                notification.classList.remove('show');
+            }, 10000);
+        }
+
+        function closeNotification() {
+            document.getElementById('notification').classList.remove('show');
+        }
+
+        function requestNotificationPermission() {
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
+        }
+
+        // Form submission
+        document.getElementById('schedule-form').addEventListener('submit', saveSchedule);
+
+
+        // Close modal when clicking outside
+        document.getElementById('schedule-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
             }
         });
     </script>
